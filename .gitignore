@@ -11,6 +11,7 @@
 # and nix config
 !nix
 !nix/**/*
+nix/flake.lock
 
 # and theme utility
 !catppuccin
