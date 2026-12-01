@@ -18,7 +18,6 @@
                       :italic true
                       :font (wezterm.font "Monaspace Radon" {:weight :Medium})}]
         :font_size 14
-        :freetype_load_target :HorizontalLcd
         :harfbuzz_features [:calt
                             :liga
                             :dlig
@@ -32,6 +31,8 @@
                             :ss08
                             :ss09]
         :enable_tab_bar false
+        :window_decorations :RESIZE
+        :window_content_alignment { :horizontal :Center :vertical :Center }
         :window_padding {:left 0 :right 0 :top 0 :bottom 0}})
 
 (local config-feel {:audible_bell :Disabled

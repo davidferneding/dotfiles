@@ -20,7 +20,7 @@ if ! command -v brew &>/dev/null; then
   [[ -f /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv)"
 fi
 
-brew install --cask wezterm
+brew install --cask wezterm@nightly
 brew install --cask nikitabobko/tap/aerospace
 brew tap FelixKratz/formulae
 brew install sketchybar
