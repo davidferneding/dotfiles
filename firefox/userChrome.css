@@ -33,6 +33,7 @@
   width: 30px !important;
   height: 30px !important;
   margin-inline: auto !important;
+  align-self: center !important;
 }
 
 #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[selected] > .tab-stack > .tab-background {
