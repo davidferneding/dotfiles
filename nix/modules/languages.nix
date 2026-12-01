@@ -4,6 +4,7 @@
   home.packages = with pkgs; [
     dotnet-sdk_10
     go
+    python3
     nodejs_24
     rustup
     temurin-bin
