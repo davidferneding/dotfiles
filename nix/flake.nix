@@ -28,6 +28,12 @@
           system = "aarch64-darwin";
           modules = [ "languages" "cli" "config" "work" ];
         };
+        "david" = mkHome {
+          username = "david";
+          homeDirectory = "/Users/david";
+          system = "aarch64-darwin";
+          modules = [ "languages" "cli" "config" ];
+        };
       };
     };
 }

@@ -19,6 +19,7 @@ in
     kubernetes-helm
     neovim
     tree-sitter
+    wget
 
     # pretty
     gum
