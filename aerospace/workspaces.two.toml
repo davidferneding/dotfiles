@@ -1,7 +1,12 @@
-y = 1
-i = 1
-x = 1
+persistent-workspaces = [ "y", "i", "x", "f", "d", "b" ]
 
-f = 2
-d = 2
-b = 2
+workspace-to-monitor-force-assignment = {
+    y = 1,
+    i = 1,
+    x = 1,
+
+    f = 2,
+    d = 2,
+    b = 2
+}
+

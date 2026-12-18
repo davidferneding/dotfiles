@@ -1,14 +1,5 @@
-# You can use it to add commands that run after login to macOS user session.
-# 'start-at-login' needs to be 'true' for 'after-login-command' to work
-# Available commands: https://nikitabobko.github.io/AeroSpace/commands
-# !!! DEPRECATED !!!
-#after-login-command = [
-#    'exec-and-forget bb ~/.config/aerospace/setup.clj'
-#]
+config-version = 2
 
-# You can use it to add commands that run after AeroSpace startup.
-# 'after-startup-command' is run after 'after-login-command'
-# Available commands : https://nikitabobko.github.io/AeroSpace/commands
 after-startup-command = []
 
 exec-on-workspace-change = [
@@ -16,71 +7,15 @@ exec-on-workspace-change = [
     'sketchybar --trigger aerospace_workspace_change'
 ]
 
-# Start AeroSpace at login
 start-at-login = true
 
-# Normalizations. See: https://nikitabobko.github.io/AeroSpace/guide#normalization
 enable-normalization-flatten-containers = true
 enable-normalization-opposite-orientation-for-nested-containers = true
 
-# See: https://nikitabobko.github.io/AeroSpace/guide#layouts
-# The 'accordion-padding' specifies the size of accordion padding
-# You can set 0 to disable the padding feature
 accordion-padding = 4
 
-# Possible values: tiles|accordion
 default-root-container-layout = 'tiles'
-
-# Possible values: horizontal|vertical|auto
-# 'auto' means: wide monitor (anything wider than high) gets horizontal orientation,
-#               tall monitor (anything higher than wide) gets vertical orientation
 default-root-container-orientation = 'auto'
 
-# Mouse follows focus when focused monitor changes
-
-# See https://nikitabobko.github.io/AeroSpace/guide#on-focus-changed-callbacks
-# See https://nikitabobko.github.io/AeroSpace/commands#move-mouse
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
-
-# Gaps between windows (inner-*) and between monitor edges (outer-*).
-# Possible values:
-# - Constant:     gaps.outer.top = 8
-# - Per monitor:  gaps.outer.top = [{ monitor.main = 16 }, { monitor."some-pattern" = 32 }, 24]
-#                 In this example, 24 is a default value when there is no match.
-#                 Monitor pattern is the same as for 'workspace-to-monitor-force-assignment'.
-#                 See: https://nikitabobko.github.io/AeroSpace/guide#assign-workspaces-to-monitors
-[gaps]
-inner.horizontal = 3
-inner.vertical =   3
-outer.left =       3
-outer.bottom =     2
-outer.top =        [{ monitor.built-in = 3 }, 29]
-outer.right =      3
-
-# 'main' binding mode declaration
-# See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
-# 'main' binding mode must be always presented
-[mode.main.binding]
-# See: https://nikitabobko.github.io/AeroSpace/commands#mode
-ctrl-m = 'mode movement-once'
-ctrl-shift-s = 'mode service'
-ctrl-enter = 'exec-and-forget open -n /Applications/WezTerm.app'
-
-cmd-shift-h = 'focus left --boundaries workspace --boundaries-action wrap-around-the-workspace'
-cmd-shift-t = 'focus down --boundaries workspace --boundaries-action wrap-around-the-workspace'
-cmd-shift-n = 'focus up --boundaries workspace --boundaries-action wrap-around-the-workspace'
-cmd-shift-s = 'focus right --boundaries workspace --boundaries-action wrap-around-the-workspace'
-
-[mode.service.binding]
-esc = 'mode main'
-r = ['reload-config', 'mode main']
-f = ['flatten-workspace-tree', 'mode main'] # reset layout
-#s = ['layout sticky tiling', 'mode main'] # sticky is not yet supported https://github.com/nikitabobko/AeroSpace/issues/2
-t = ['layout floating tiling', 'mode main'] # Toggle between floating and tiling layout
-#backspace = ['close-all-windows-but-current', 'mode main']
-
-alt-shift-h = ['join-with left', 'mode main']
-alt-shift-j = ['join-with down', 'mode main']
-alt-shift-k = ['join-with up', 'mode main']
-alt-shift-l = ['join-with right', 'mode main']
 

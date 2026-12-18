@@ -21,6 +21,12 @@
 
 (def base (slurp (config-file "base.toml")))
 
+(def base-tables (slurp (config-file "base.tables.toml")))
+
+(def workspaces (str (if (= (count monitors) 1) (slurp (config-file "workspaces.one.toml")) "")
+                     (if (= (count monitors) 2) (slurp (config-file "workspaces.two.toml")) "")
+                     (if (= (count monitors) 3) (slurp (config-file "workspaces.three.toml")) "")))
+
 (def movement-base (str (slurp (config-file "movement.base.toml"))
                         (if (= (count monitors) 1) (slurp (config-file "movement.one.toml")) "")
                         (if (= (count monitors) 2) (slurp (config-file "movement.two.toml")) "")
@@ -35,11 +41,6 @@
                (slurp (config-file "movement.sticky.toml"))
                movement-base))
 
-(def workspaces (str (slurp (config-file "workspaces.base.toml"))
-                     (if (= (count monitors) 1) (slurp (config-file "workspaces.one.toml")) "")
-                     (if (= (count monitors) 2) (slurp (config-file "workspaces.two.toml")) "")
-                     (if (= (count monitors) 3) (slurp (config-file "workspaces.three.toml")) "")))
-
-(spit (config-file "aerospace.toml") (str keymap base movement workspaces))
+(spit (config-file "aerospace.toml") (str base workspaces keymap base-tables movement))
 
 (shell {:continue true} "aerospace reload-config")

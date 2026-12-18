@@ -8,7 +8,6 @@ shift-o = 'move-node-to-workspace o'
 shift-e = 'move-node-to-workspace e'
 shift-u = 'move-node-to-workspace u'
 
-
 y = 'workspace y'
 i = 'workspace i'
 x = 'workspace x'
@@ -16,7 +15,6 @@ x = 'workspace x'
 shift-y = 'move-node-to-workspace y'
 shift-i = 'move-node-to-workspace i'
 shift-x = 'move-node-to-workspace x'
-
 
 f = 'workspace f'
 d = 'workspace d'

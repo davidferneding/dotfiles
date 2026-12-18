@@ -1,4 +1,9 @@
-a = 1
-o = 1
-e = 1
-u = 1
+persistent-workspaces = [ "a", "o", "e", "u" ]
+
+workspace-to-monitor-force-assignment = {
+    a = 1,
+    o = 1,
+    e = 1,
+    u = 1
+}
+
